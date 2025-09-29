@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مولد البطاقات الائتمانية الإحترافي | مصطفى و ياسر</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6a11cb;
+            --secondary: #2575fc;
+            --accent: #ff4b2b;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #00b894;
+            --warning: #fdcb6e;
+            --info: #0984e3;
+            --danger: #e74c3c;
+            --card-bg: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --card-bg-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --card-bg-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --card-bg-4: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+            color: var(--light);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            padding: 40px 0;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            margin-bottom: 40px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+        }
+        
+        .logo {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 15px;
+            background: linear-gradient(45deg, #ff9a9e, #fad0c4, #fad0c4, #a1c4fd);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .logo::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 10%;
+            width: 80%;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            border-radius: 4px;
+        }
+        
+        .tagline {
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+            opacity: 0.9;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .developers {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .developer {
+            background: linear-gradient(135deg, rgba(255,255,255,0.2), rgba(255,255,255,0.1));
+            padding: 18px 35px;
+            border-radius: 50px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            transition: all 0.4s ease;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .developer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: all 0.6s ease;
+        }
+        
+        .developer:hover {
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .developer:hover::before {
+            left: 100%;
+        }
+        
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .card-section {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        
+        .card-preview {
+            background: var(--card-bg);
+            border-radius: 25px;
+            padding: 35px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+            min-height: 250px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.5s ease;
+        }
+        
+        .card-preview:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+        }
+        
+        .card-preview::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0) 70%);
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .card-type {
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+        }
+        
+        .card-chip {
+            width: 60px;
+            height: 45px;
+            background: linear-gradient(135deg, #ffd700, #ffa500);
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .card-chip::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent 40%, rgba(255,255,255,0.4) 50%, transparent 60%);
+        }
+        
+        .card-number {
+            font-size: 2.2rem;
+            letter-spacing: 4px;
+            margin: 25px 0;
+            font-family: 'Courier New', monospace;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+        
+        .card-details {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+        
+        .card-holder, .card-expiry, .card-cvv {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .card-label {
+            font-size: 0.8rem;
+            opacity: 0.8;
+            margin-bottom: 5px;
+        }
+        
+        .card-value {
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+        
+        .controls {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            padding: 35px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .controls-title {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            text-align: center;
+            background: linear-gradient(45deg, #ff9a9e, #fad0c4);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+        
+        .controls-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            right: 25%;
+            width: 50%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            border-radius: 3px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.9);
+            font-size: 1rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 18px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            margin-top: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: all 0.6s ease;
+        }
+        
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .btn:hover::before {
+            left: 100%;
+        }
+        
+        .btn:active {
+            transform: translateY(2px);
+        }
+        
+        .btn-generate {
+            background: linear-gradient(45deg, var(--success), #00cec9);
+        }
+        
+        .btn-clear {
+            background: linear-gradient(45deg, var(--accent), #ff7675);
+            margin-top: 15px;
+        }
+        
+        .btn-check {
+            background: linear-gradient(45deg, var(--info), #0984e3);
+            margin-top: 15px;
+        }
+        
+        .results {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            grid-column: 1 / -1;
+        }
+        
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .results-title {
+            font-size: 1.8rem;
+            background: linear-gradient(45deg, #ff9a9e, #fad0c4);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .results-actions {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .btn-small {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-small:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-3px);
+        }
+        
+        .result-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 20px;
+        }
+        
+        .result-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .result-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .result-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .result-card-type {
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        
+        .result-card-number {
+            font-family: 'Courier New', monospace;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+            text-align: center;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+        }
+        
+        .result-card-details {
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .result-card-expiry, .result-card-cvv {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .result-card-full {
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            padding: 8px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 6px;
+            text-align: center;
+            word-break: break-all;
+        }
+        
+        .card-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+        
+        .card-bank, .card-country {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+        
+        .copy-btn {
+            background: var(--info);
+            border: none;
+            border-radius: 6px;
+            color: white;
+            padding: 8px 15px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.9rem;
+        }
+        
+        .copy-btn:hover {
+            background: #0770c2;
+            transform: translateY(-2px);
+        }
+        
+        .check-status {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+        
+        .status-pending {
+            background: var(--warning);
+            color: var(--dark);
+        }
+        
+        .status-success {
+            background: var(--success);
+            color: white;
+        }
+        
+        .status-error {
+            background: var(--danger);
+            color: white;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 30px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 20px;
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .notification {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            background: var(--success);
+            color: white;
+            padding: 18px 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            transform: translateX(150%);
+            transition: transform 0.4s ease;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        .notification.error {
+            background: var(--accent);
+        }
+        
+        .card-style-selector {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .card-style {
+            width: 40px;
+            height: 25px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .card-style:hover {
+            transform: scale(1.1);
+        }
+        
+        .card-style.active {
+            transform: scale(1.15);
+            box-shadow: 0 0 0 2px white;
+        }
+        
+        .style-1 { background: var(--card-bg); }
+        .style-2 { background: var(--card-bg-2); }
+        .style-3 { background: var(--card-bg-3); }
+        .style-4 { background: var(--card-bg-4); }
+        
+        .tab-container {
+            margin-bottom: 25px;
+        }
+        
+        .tabs {
+            display: flex;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 5px;
+            margin-bottom: 20px;
+        }
+        
+        .tab {
+            flex: 1;
+            text-align: center;
+            padding: 12px;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .tab.active {
+            background: rgba(255, 255, 255, 0.2);
+            font-weight: bold;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .checkbox-group input {
+            width: auto;
+        }
+        
+        @media (max-width: 1100px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .result-cards {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 2.5rem;
+            }
+            
+            .developers {
+                flex-direction: column;
+                align-items: center;
+                gap: 20px;
+            }
+            
+            .developer {
+                width: 90%;
+                text-align: center;
+            }
+            
+            .card-number {
+                font-size: 1.8rem;
+            }
+            
+            .results-header {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+            
+            .results-actions {
+                width: 100%;
+                justify-content: space-between;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">مولد البطاقات الائتمانية</div>
+            <p class="tagline">أداة متقدمة لتوليد بطاقات ائتمان افتراضية كاملة مع جميع البيانات لأغراض التطوير والاختبار</p>
+            <div class="developers">
+                <div class="developer">المطور: مصطفى</div>
+                <div class="developer">المطور: ياسر</div>
+            </div>
+        </header>
+        
+        <div class="main-content">
+            <div class="card-section">
+                <div class="card-preview" id="card-preview">
+                    <div class="card-header">
+                        <div class="card-type" id="card-type">VISA</div>
+                        <div class="card-chip"></div>
+                    </div>
+                    <div class="card-number" id="preview-number">XXXX XXXX XXXX XXXX</div>
+                    <div class="card-details">
+                        <div class="card-holder">
+                            <div class="card-label">حامل البطاقة</div>
+                            <div class="card-value" id="preview-holder">YASER MUSTAFA</div>
+                        </div>
+                        <div class="card-expiry">
+                            <div class="card-label">صلاحية حتى</div>
+                            <div class="card-value" id="preview-expiry">MM/YY</div>
+                        </div>
+                        <div class="card-cvv">
+                            <div class="card-label">CVV</div>
+                            <div class="card-value" id="preview-cvv">XXX</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card-style-selector">
+                    <div class="card-style style-1 active" data-style="1"></div>
+                    <div class="card-style style-2" data-style="2"></div>
+                    <div class="card-style style-3" data-style="3"></div>
+                    <div class="card-style style-4" data-style="4"></div>
+                </div>
+            </div>
+            
+            <div class="controls">
+                <h2 class="controls-title">إعدادات توليد البطاقات</h2>
+                
+                <div class="tab-container">
+                    <div class="tabs">
+                        <div class="tab active" data-tab="custom">توليد مخصص</div>
+                        <div class="tab" data-tab="random">توليد عشوائي</div>
+                    </div>
+                    
+                    <div class="tab-content active" id="custom-tab">
+                        <div class="form-group">
+                            <label for="bin">أول 6 أرقام (BIN):</label>
+                            <input type="text" id="bin" maxlength="6" placeholder="أدخل أول 6 أرقام البطاقة">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="month">شهر الانتهاء:</label>
+                            <select id="month">
+                                <option value="random">عشوائي</option>
+                                <option value="01">01 - يناير</option>
+                                <option value="02">02 - فبراير</option>
+                                <option value="03">03 - مارس</option>
+                                <option value="04">04 - أبريل</option>
+                                <option value="05">05 - مايو</option>
+                                <option value="06">06 - يونيو</option>
+                                <option value="07">07 - يوليو</option>
+                                <option value="08">08 - أغسطس</option>
+                                <option value="09">09 - سبتمبر</option>
+                                <option value="10">10 - أكتوبر</option>
+                                <option value="11">11 - نوفمبر</option>
+                                <option value="12">12 - ديسمبر</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="year">سنة الانتهاء:</label>
+                            <select id="year">
+                                <option value="random">عشوائي</option>
+                                <option value="2024">2024</option>
+                                <option value="2025">2025</option>
+                                <option value="2026">2026</option>
+                                <option value="2027">2027</option>
+                                <option value="2028">2028</option>
+                                <option value="2029">2029</option>
+                                <option value="2030">2030</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-content" id="random-tab">
+                        <div class="form-group">
+                            <label for="card-brand">نوع البطاقة:</label>
+                            <select id="card-brand">
+                                <option value="random">عشوائي</option>
+                                <option value="visa">فيزا (Visa)</option>
+                                <option value="mastercard">ماستركارد (MasterCard)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="include-info" checked>
+                            <label for="include-info">تضمين معلومات البنك والدولة</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="count">عدد البطاقات المراد توليدها (حتى 20):</label>
+                    <input type="number" id="count" min="1" max="20" value="5">
+                </div>
+                
+                <button class="btn btn-generate" id="generate-btn">
+                    <i class="fas fa-bolt"></i> توليد البطاقات
+                </button>
+                <button class="btn btn-check" id="check-btn">
+                    <i class="fas fa-shield-alt"></i> فحص البطاقات
+                </button>
+                <button class="btn btn-clear" id="clear-btn">
+                    <i class="fas fa-broom"></i> مسح النتائج
+                </button>
+            </div>
+            
+            <div class="results" id="results-container">
+                <div class="results-header">
+                    <h2 class="results-title">البطاقات المُولدة</h2>
+                    <div class="results-actions">
+                        <button class="btn-small" id="copy-all-btn">
+                            <i class="fas fa-copy"></i> نسخ الكل
+                        </button>
+                        <button class="btn-small" id="export-btn">
+                            <i class="fas fa-download"></i> تصدير النتائج
+                        </button>
+                    </div>
+                </div>
+                <div class="result-cards" id="results-list"></div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>هذا الموقع مخصص لأغراض التطوير والاختبار فقط. البطاقات المُولدة غير صالحة للاستخدام الفعلي.</p>
+            <p>تم التطوير بواسطة مصطفى و ياسر &copy; 2023 - جميع الحقوق محفوظة</p>
+        </footer>
+    </div>
+    
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle"></i>
+        <span>تم النسخ إلى الحافظة!</span>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const binInput = document.getElementById('bin');
+            const monthSelect = document.getElementById('month');
+            const yearSelect = document.getElementById('year');
+            const countInput = document.getElementById('count');
+            const cardBrand = document.getElementById('card-brand');
+            const includeInfo = document.getElementById('include-info');
+            const generateBtn = document.getElementById('generate-btn');
+            const checkBtn = document.getElementById('check-btn');
+            const clearBtn = document.getElementById('clear-btn');
+            const copyAllBtn = document.getElementById('copy-all-btn');
+            const exportBtn = document.getElementById('export-btn');
+            const previewNumber = document.getElementById('preview-number');
+            const previewExpiry = document.getElementById('preview-expiry');
+            const previewCvv = document.getElementById('preview-cvv');
+            const previewHolder = document.getElementById('preview-holder');
+            const cardType = document.getElementById('card-type');
+            const cardPreview = document.getElementById('card-preview');
+            const resultsList = document.getElementById('results-list');
+            const notification = document.getElementById('notification');
+            const cardStyles = document.querySelectorAll('.card-style');
+            const tabs = document.querySelectorAll('.tab');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            // قاعدة بيانات البنوك والدول
+            const binDatabase = {
+                '4': { type: 'VISA', banks: [
+                    {bin: '453201', bank: 'البنك الأهلي السعودي', country: 'السعودية'},
+                    {bin: '455701', bank: 'بنك الرياض', country: 'السعودية'},
+                    {bin: '455702', bank: 'البنك السعودي البريطاني', country: 'السعودية'},
+                    {bin: '455703', bank: 'بنك الجزيرة', country: 'السعودية'},
+                    {bin: '455704', bank: 'البنك السعودي الفرنسي', country: 'السعودية'},
+                    {bin: '455705', bank: 'بنك البلاد', country: 'السعودية'},
+                    {bin: '455706', bank: 'مصرف الراجحي', country: 'السعودية'},
+                    {bin: '455707', bank: 'البنك العربي الوطني', country: 'السعودية'},
+                    {bin: '455708', bank: 'بنك الإنماء', country: 'السعودية'}
+                ]},
+                '5': { type: 'MasterCard', banks: [
+                    {bin: '512345', bank: 'بنك الرياض', country: 'السعودية'},
+                    {bin: '517805', bank: 'البنك الأهلي السعودي', country: 'السعودية'},
+                    {bin: '520058', bank: 'بنك الجزيرة', country: 'السعودية'},
+                    {bin: '521076', bank: 'البنك السعودي البريطاني', country: 'السعودية'},
+                    {bin: '522961', bank: 'بنك البلاد', country: 'السعودية'},
+                    {bin: '524418', bank: 'مصرف الراجحي', country: 'السعودية'},
+                    {bin: '528120', bank: 'البنك العربي الوطني', country: 'السعودية'},
+                    {bin: '530060', bank: 'بنك الإنماء', country: 'السعودية'}
+                ]}
+            };
+            
+            // تغيير التبويبات
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const tabId = this.getAttribute('data-tab');
+                    
+                    tabs.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    tabContents.forEach(content => content.classList.remove('active'));
+                    document.getElementById(`${tabId}-tab`).classList.add('active');
+                });
+            });
+            
+            // تغيير نمط البطاقة
+            cardStyles.forEach(style => {
+                style.addEventListener('click', function() {
+                    cardStyles.forEach(s => s.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const styleNum = this.getAttribute('data-style');
+                    cardPreview.className = 'card-preview';
+                    cardPreview.classList.add(`style-${styleNum}`);
+                });
+            });
+            
+            // تحديث معاينة البطاقة عند إدخال BIN
+            binInput.addEventListener('input', function() {
+                if (this.value.length === 6) {
+                    previewNumber.textContent = this.value + ' XXXX XXXX XXXX';
+                    
+                    // تحديد نوع البطاقة بناءً على الرقم الأول
+                    const firstDigit = this.value.charAt(0);
+                    if (firstDigit === '4') {
+                        cardType.textContent = 'VISA';
+                    } else if (firstDigit === '5') {
+                        cardType.textContent = 'MasterCard';
+                    } else if (firstDigit === '3') {
+                        cardType.textContent = 'American Express';
+                    } else if (firstDigit === '6') {
+                        cardType.textContent = 'Discover';
+                    } else {
+                        cardType.textContent = 'بطاقة ائتمان';
+                    }
+                } else if (this.value.length === 0) {
+                    previewNumber.textContent = 'XXXX XXXX XXXX XXXX';
+                    cardType.textContent = 'VISA';
+                }
+            });
+            
+            // توليد البطاقات
+            generateBtn.addEventListener('click', function() {
+                const activeTab = document.querySelector('.tab.active').getAttribute('data-tab');
+                const count = parseInt(countInput.value);
+                
+                if (count < 1 || count > 20) {
+                    showNotification('يرجى إدخال عدد بين 1 و 20', 'error');
+                    return;
+                }
+                
+                resultsList.innerHTML = '';
+                
+                for (let i = 0; i < count; i++) {
+                    let card;
+                    
+                    if (activeTab === 'custom') {
+                        const bin = binInput.value;
+                        const month = monthSelect.value;
+                        const year = yearSelect.value;
+                        
+                        if (bin.length !== 6 || isNaN(parseInt(bin))) {
+                            showNotification('يرجى إدخال أول 6 أرقام صحيحة', 'error');
+                            return;
+                        }
+                        
+                        card = generateCreditCard(bin, month, year, true);
+                    } else {
+                        card = generateRandomCreditCard();
+                    }
+                    
+                    const cardElement = createCardElement(card);
+                    resultsList.appendChild(cardElement);
+                }
+                
+                // تحديث معاينة البطاقة بأول بطاقة مولدة
+                const firstCard = activeTab === 'custom' 
+                    ? generateCreditCard(binInput.value, monthSelect.value, yearSelect.value, true)
+                    : generateRandomCreditCard();
+                    
+                previewNumber.textContent = firstCard.number;
+                previewExpiry.textContent = firstCard.expiry;
+                previewCvv.textContent = firstCard.cvv;
+                
+                // إضافة مستمعين لأزرار النسخ
+                document.querySelectorAll('.copy-btn').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const fullCard = this.getAttribute('data-full');
+                        copyToClipboard(fullCard);
+                        showNotification('تم نسخ بيانات البطاقة إلى الحافظة!');
+                    });
+                });
+            });
+            
+            // فحص البطاقات
+            checkBtn.addEventListener('click', function() {
+                const cards = document.querySelectorAll('.result-card');
+                if (cards.length === 0) {
+                    showNotification('لا توجد بطاقات لفحصها', 'error');
+                    return;
+                }
+                
+                showNotification('جاري فحص البطاقات...', 'success');
+                
+                // محاكاة عملية الفحص
+                cards.forEach((card, index) => {
+                    setTimeout(() => {
+                        const statusElement = card.querySelector('.check-status');
+                        if (statusElement) {
+                            // محاكاة نتائج عشوائية للفحص
+                            const random = Math.random();
+                            if (random > 0.7) {
+                                statusElement.textContent = 'نشطة';
+                                statusElement.className = 'check-status status-success';
+                            } else if (random > 0.4) {
+                                statusElement.textContent = 'مرفوضة';
+                                statusElement.className = 'check-status status-error';
+                            } else {
+                                statusElement.textContent = 'غير معروفة';
+                                statusElement.className = 'check-status status-pending';
+                            }
+                        }
+                    }, index * 1000);
+                });
+            });
+            
+            // مسح النتائج
+            clearBtn.addEventListener('click', function() {
+                resultsList.innerHTML = '';
+                previewNumber.textContent = 'XXXX XXXX XXXX XXXX';
+                previewExpiry.textContent = 'MM/YY';
+                previewCvv.textContent = 'XXX';
+                previewHolder.textContent = 'YASER MUSTAFA';
+                cardType.textContent = 'VISA';
+                binInput.value = '';
+                monthSelect.value = 'random';
+                yearSelect.value = 'random';
+                countInput.value = '5';
+                cardBrand.value = 'random';
+            });
+            
+            // نسخ جميع البطاقات
+            copyAllBtn.addEventListener('click', function() {
+                const cards = document.querySelectorAll('.result-card-full');
+                if (cards.length === 0) {
+                    showNotification('لا توجد بطاقات لنسخها', 'error');
+                    return;
+                }
+                
+                let allCardsText = '';
+                cards.forEach(card => {
+                    allCardsText += card.textContent + '\n';
+                });
+                
+                copyToClipboard(allCardsText);
+                showNotification('تم نسخ جميع البطاقات إلى الحافظة!');
+            });
+            
+            // تصدير النتائج
+            exportBtn.addEventListener('click', function() {
+                const cards = document.querySelectorAll('.result-card-full');
+                if (cards.length === 0) {
+                    showNotification('لا توجد بطاقات لتصديرها', 'error');
+                    return;
+                }
+                
+                let csvContent = "data:text/csv;charset=utf-8,";
+                csvContent += "رقم البطاقة,تاريخ الانتهاء,CVV,البيانات الكاملة,البنك,الدولة\n";
+                
+                cards.forEach(card => {
+                    const cardData = card.textContent.split('|');
+                    const cardElement = card.closest('.result-card');
+                    const bank = cardElement.querySelector('.card-bank')?.textContent || 'غير معروف';
+                    const country = cardElement.querySelector('.card-country')?.textContent || 'غير معروف';
+                    
+                    csvContent += `"${cardData[0]}","${cardData[1]}/${cardData[2]}","${cardData[3]}","${card.textContent}","${bank}","${country}"\n`;
+                });
+                
+                const encodedUri = encodeURI(csvContent);
+                const link = document.createElement("a");
+                link.setAttribute("href", encodedUri);
+                link.setAttribute("download", "البطاقات_الائتمانية.csv");
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                
+                showNotification('تم تصدير البطاقات بنجاح!');
+            });
+            
+            // دالة إنشاء عنصر البطاقة
+            function createCardElement(card) {
+                const cardElement = document.createElement('div');
+                cardElement.className = 'result-card';
+                
+                let infoHtml = '';
+                if (card.bank && card.country) {
+                    infoHtml = `
+                        <div class="card-info">
+                            <div class="card-bank">${card.bank}</div>
+                            <div class="card-country">${card.country}</div>
+                        </div>
+                    `;
+                }
+                
+                cardElement.innerHTML = `
+                    <div class="result-card-header">
+                        <div class="result-card-type">
+                            ${card.type}
+                            <span class="check-status status-pending">قيد الفحص</span>
+                        </div>
+                        <button class="copy-btn" data-full="${card.full}">
+                            <i class="fas fa-copy"></i> نسخ
+                        </button>
+                    </div>
+                    <div class="result-card-number">${card.number}</div>
+                    <div class="result-card-details">
+                        <div class="result-card-expiry">
+                            <div class="card-label">الصلاحية</div>
+                            <div class="card-value">${card.expiry}</div>
+                        </div>
+                        <div class="result-card-cvv">
+                            <div class="card-label">CVV</div>
+                            <div class="card-value">${card.cvv}</div>
+                        </div>
+                    </div>
+                    ${infoHtml}
+                    <div class="result-card-full">${card.full}</div>
+                `;
+                
+                return cardElement;
+            }
+            
+            // دالة توليد بطاقة ائتمان مخصصة
+            function generateCreditCard(bin, month, year, includeBankInfo = false) {
+                // توليد الأرقام المتبقية (9 أرقام)
+                let cardNumber = bin;
+                for (let i = 0; i < 9; i++) {
+                    cardNumber += Math.floor(Math.random() * 10);
+                }
+                
+                // حساب رقم التحقق باستخدام خوارزمية لون
+                cardNumber += calculateLuhnCheckDigit(cardNumber);
+                
+                // تنسيق رقم البطاقة
+                const formattedNumber = cardNumber.replace(/(.{4})/g, '$1 ').trim();
+                
+                // توليد تاريخ الانتهاء
+                let expiryMonth = month;
+                let expiryYear = year;
+                
+                if (month === 'random') {
+                    expiryMonth = String(Math.floor(Math.random() * 12) + 1).padStart(2, '0');
+                }
+                
+                if (year === 'random') {
+                    const currentYear = new Date().getFullYear();
+                    expiryYear = String(currentYear + Math.floor(Math.random() * 5) + 1);
+                }
+                
+                const expiry = `${expiryMonth}/${expiryYear.slice(-2)}`;
+                
+                // توليد CVV
+                const cvv = String(Math.floor(Math.random() * 900) + 100);
+                
+                // تحديد نوع البطاقة
+                let type = 'VISA';
+                const firstDigit = bin.charAt(0);
+                if (firstDigit === '5') {
+                    type = 'MasterCard';
+                } else if (firstDigit === '3') {
+                    type = 'American Express';
+                } else if (firstDigit === '6') {
+                    type = 'Discover';
+                }
+                
+                // البيانات الكاملة للبطاقة
+                const fullData = `${cardNumber}|${expiryMonth}|${expiryYear}|${cvv}`;
+                
+                // معلومات البنك والدولة
+                let bank = '', country = '';
+                if (includeBankInfo && binDatabase[firstDigit]) {
+                    const banks = binDatabase[firstDigit].banks;
+                    const randomBank = banks[Math.floor(Math.random() * banks.length)];
+                    bank = randomBank.bank;
+                    country = randomBank.country;
+                }
+                
+                return {
+                    number: formattedNumber,
+                    expiry: expiry,
+                    cvv: cvv,
+                    type: type,
+                    full: fullData,
+                    bank: bank,
+                    country: country
+                };
+            }
+            
+            // دالة توليد بطاقة عشوائية
+            function generateRandomCreditCard() {
+                const brand = cardBrand.value;
+                let bin;
+                
+                if (brand === 'random') {
+                    // اختيار عشوائي بين فيزا وماستركارد
+                    const randomType = Math.random() > 0.5 ? 'visa' : 'mastercard';
+                    if (randomType === 'visa') {
+                        bin = '4' + String(Math.floor(Math.random() * 90000) + 10000);
+                    } else {
+                        bin = '5' + String(Math.floor(Math.random() * 90000) + 10000);
+                    }
+                } else if (brand === 'visa') {
+                    bin = '4' + String(Math.floor(Math.random() * 90000) + 10000);
+                } else {
+                    bin = '5' + String(Math.floor(Math.random() * 90000) + 10000);
+                }
+                
+                return generateCreditCard(bin, 'random', 'random', includeInfo.checked);
+            }
+            
+            // خوارزمية لون لحساب رقم التحقق
+            function calculateLuhnCheckDigit(number) {
+                let sum = 0;
+                let isEven = false;
+                
+                for (let i = number.length - 1; i >= 0; i--) {
+                    let digit = parseInt(number.charAt(i));
+                    
+                    if (isEven) {
+                        digit *= 2;
+                        if (digit > 9) {
+                            digit -= 9;
+                        }
+                    }
+                    
+                    sum += digit;
+                    isEven = !isEven;
+                }
+                
+                return (10 - (sum % 10)) % 10;
+            }
+            
+            // نسخ النص إلى الحافظة
+            function copyToClipboard(text) {
+                const textarea = document.createElement('textarea');
+                textarea.value = text;
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+            }
+            
+            // عرض الإشعارات
+            function showNotification(message, type = 'success') {
+                notification.querySelector('span').textContent = message;
+                notification.className = 'notification show';
+                
+                if (type === 'error') {
+                    notification.classList.add('error');
+                    notification.querySelector('i').className = 'fas fa-exclamation-circle';
+                } else {
+                    notification.classList.remove('error');
+                    notification.querySelector('i').className = 'fas fa-check-circle';
+                }
+                
+                setTimeout(() => {
+                    notification.className = 'notification';
+                }, 3000);
+            }
+        });
+    </script>
+</body>
+</html>
